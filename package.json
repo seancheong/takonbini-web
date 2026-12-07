@@ -4,13 +4,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev --port 3000",
-    "build": "vite build",
+    "build": "node --experimental-strip-types scripts/build-catalog-thumbnails.mjs && vite build",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "node --experimental-strip-types --test scripts/build-catalog-thumbnails.test.mjs && vitest run",
     "format": "biome format",
     "lint": "biome lint",
     "check": "biome check",
-    "dev:api": "node scripts/dev-api.mjs"
+    "dev:api": "node scripts/dev-api.mjs",
+    "thumbnails:build": "node --experimental-strip-types scripts/build-catalog-thumbnails.mjs"
   },
   "dependencies": {
     "@radix-ui/react-select": "^2.2.6",

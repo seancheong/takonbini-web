@@ -12,3 +12,8 @@ count.txt
 .vercel
 .vinxi
 todos.json
+
+# Generated catalogue thumbnail build output
+public/catalog-thumbnails/
+.catalog-thumbnails-staging/
+src/generated/catalog-thumbnails.json.tmp
