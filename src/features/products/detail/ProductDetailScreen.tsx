@@ -14,7 +14,7 @@ import {
 import {
 	detailImageSizes,
 	getProductImageSrcSet,
-	getProxiedImageUrl,
+	getProductImageUrl,
 } from "@/features/products/model/product-images";
 import {
 	type CategoryLabelKey,
@@ -54,7 +54,7 @@ export default function ProductDetailScreen({
 			window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 	}, [id, presentation]);
 	const image = product.images?.[0];
-	const imageSrc = image ? getProxiedImageUrl(image, 960) : undefined;
+	const imageSrc = image ? getProductImageUrl(image, 960) : undefined;
 	const showLoading = Boolean(imageSrc && !imageError && !imageLoaded);
 	const isReleaseSoon = isFutureReleaseDate(product.releaseDate);
 	const viewTransitionName = `product-image-${id}`;
@@ -82,7 +82,7 @@ export default function ProductDetailScreen({
 	});
 	const extraImages = product.images.slice(1).map((item) => ({
 		original: item,
-		proxy: getProxiedImageUrl(item, 320),
+		proxy: getProductImageUrl(item, 320),
 	}));
 	return (
 		<div
@@ -95,7 +95,7 @@ export default function ProductDetailScreen({
 				{presentation === "page" && (
 					<Link
 						to="/"
-							state={{ restoreCatalog: true }}
+						state={{ restoreCatalog: true }}
 						search={filters}
 						onClick={(event) => {
 							if (

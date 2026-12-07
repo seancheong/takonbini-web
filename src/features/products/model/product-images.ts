@@ -1,11 +1,30 @@
-export const productImageWidths = [320, 480, 640, 768, 960, 1280, 1600] as const;
+import thumbnailManifest from "../../../generated/catalog-thumbnails.json";
 
-export const getProxiedImageUrl = (url: string, width?: number) =>
-	`/api/image?url=${encodeURIComponent(url)}${width ? `&w=${width}` : ""}`;
+export const productImageWidths = [
+	320, 480, 640, 768, 960, 1280, 1600,
+] as const;
+
+const staticThumbnails: Readonly<Record<string, string>> = thumbnailManifest;
+
+export const getProductImageUrl = (
+	url: string,
+	width?: number,
+	manifest: Readonly<Record<string, string>> = staticThumbnails,
+) => {
+	const key = Object.hasOwn(manifest, url) ? manifest[url] : undefined;
+	if (
+		key &&
+		width !== undefined &&
+		productImageWidths.some((value) => value === width)
+	) {
+		return `/catalog-thumbnails/${key}-${width}.webp`;
+	}
+	return `/api/image?url=${encodeURIComponent(url)}${width ? `&w=${width}` : ""}`;
+};
 
 export const getProductImageSrcSet = (url: string) =>
 	productImageWidths
-		.map((width) => `${getProxiedImageUrl(url, width)} ${width}w`)
+		.map((width) => `${getProductImageUrl(url, width)} ${width}w`)
 		.join(", ");
 
 export const catalogImageSizes =

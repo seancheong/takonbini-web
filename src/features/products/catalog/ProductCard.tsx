@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import {
 	catalogImageSizes,
 	getProductImageSrcSet,
-	getProxiedImageUrl,
+	getProductImageUrl,
 } from "@/features/products/model/product-images";
 import { isSafari } from "@/features/products/model/product-navigation";
 import type {
@@ -50,7 +50,7 @@ export default function ProductCard({
 	const [isSafariNavigating, setIsSafariNavigating] = useState(false);
 	const imageRef = useRef<HTMLImageElement | null>(null);
 	const image = product.images[0];
-	const imageSrc = image ? getProxiedImageUrl(image, 640) : undefined;
+	const imageSrc = image ? getProductImageUrl(image, 640) : undefined;
 	const titleContent = resolveProductText(product.title, language);
 	const title = titleContent.text;
 	const storeLabelKey =
